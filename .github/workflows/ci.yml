@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-24.04          # Jazzy = Ubuntu 24.04 (Noble)
+    steps:
+      - name: Set up ROS 2
+        uses: ros-tooling/setup-ros@v0.7
+        with:
+          required-ros-distributions: jazzy
+
+      - name: Build and test
+        uses: ros-tooling/action-ros-ci@v0.3
+        with:
+          package-name: nav2_astar_planner
+          target-ros2-distro: jazzy
