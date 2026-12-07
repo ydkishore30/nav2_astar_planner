@@ -1,0 +1,6 @@
+<library path="astar_global_planner">
+  <class type="nav2_astar_planner::AStarGlobalPlanner"
+         base_class_type="nav2_core::GlobalPlanner">
+    <description>A* global planner (Day 23 header) as a Nav2 plugin.</description>
+  </class>
+</library>
